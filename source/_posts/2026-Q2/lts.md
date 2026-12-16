@@ -2,6 +2,7 @@
 title: lts cc
 date: 2026-06-15
 categories: study
+tags: ["考试", "语言学", "语言技术"]
 ---
 
 

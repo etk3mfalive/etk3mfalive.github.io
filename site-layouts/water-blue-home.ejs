@@ -4,63 +4,76 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title><%= title %></title>
-  <link rel="alternate" type="application/atom+xml" href="<%= root %>atom.xml" title="<%= title %>">
+  <title><%= view === 'home' ? site : heading + ' | ' + site %></title>
+  <link rel="canonical" href="<%= canonical %>">
+  <link rel="alternate" type="application/atom+xml" href="<%= root %>atom.xml" title="<%= site %>">
   <link rel="stylesheet" href="<%= root %>water-blue/home.css">
   <script src="<%= root %>water-blue/home.js" defer></script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="<%= root %>">Sonquain</a>
-      <nav aria-label="主导航">
-        <a href="<%= root %>" aria-current="page">首页</a>
-        <a href="<%= root %>about/">关于</a>
-        <a href="<%= root %>categories/">分类</a>
-        <a href="#archives">归档</a>
-      </nav>
+<body class="wb-directory" data-view="<%= view %>">
+<% const archiveTag = tag => root + archive + '?tag=' + encodeURIComponent(tag);
+   const chipHref = tag => view === 'category' ? '?tag=' + encodeURIComponent(tag) : archiveTag(tag); %>
+<header class="wb-header"><div class="wb-header-inner">
+  <a class="wb-brand" href="<%= root %>">Sonquain</a>
+  <nav aria-label="主导航">
+    <a href="<%= root %>"<% if(view==='home'){ %> aria-current="page"<% } %>>首页</a>
+    <a href="<%= root %>about/">关于</a>
+    <a href="<%= root + categoryDir %>"<% if(['category','categories','tags','tag'].includes(view)){ %> aria-current="page"<% } %>>分类</a>
+    <a href="<%= root + archive %>"<% if(view==='archive'){ %> aria-current="page"<% } %>>归档</a>
+  </nav>
+</div></header>
+<main>
+<% if (view === 'home') { %>
+<section class="wb-hero" aria-labelledby="site-title">
+  <h1 class="wb-sr" id="site-title">Sonquain</h1>
+  <figure class="wb-cover"><div><img src="<%= root %>images/water-blue-cover.png" width="720" height="540" alt="蓝色水纹与粉色花瓣间的少女插画"></div></figure>
+  <p>写给正在发生的生活</p><p class="wb-motto">Love, Joy and Peace</p>
+</section>
+<% } %>
+<section class="wb-content" aria-labelledby="list-title">
+<% if (['category','tags','tag'].includes(view)) { %><p><a href="<%= root + categoryDir %>">分类总览</a></p><% } %>
+<% if(view==='home'){ %><h2 id="list-title">Posts</h2><p class="wb-note">最近 <%= entries.length %> 篇 · 按创建时间从新到旧</p><% } else { %><h1 id="list-title"><%= heading %></h1><% } %>
+<% if(view==='categories'){ %>
+  <p class="wb-note"><%= cards.length %> 个分类 · <%= postCount %> 篇文章</p>
+  <div class="wb-cards">
+  <% for(const card of cards){ const repeated=card.tags.filter(([,count])=>count>=2); %>
+    <section class="wb-panel"><h2><a href="<%= card.href %>"><%= card.name %></a> <span class="wb-note"><%= card.entries.length %> 篇</span></h2>
+    <p><%= card.description %></p>
+    <div class="wb-chips"><% for(const [tag,count] of (repeated.length?repeated.slice(0,4):card.tags.slice(0,2))){ %><a class="wb-chip" href="<%= card.href %>?tag=<%= encodeURIComponent(tag) %>"><%= tag %> <small><%= count %> 篇</small></a><% } %></div></section>
+  <% } %>
+  </div>
+<% } %>
+<% if(['categories','tags'].includes(view)){ %>
+<section class="wb-panel wb-tag-panel" aria-label="全站标签">
+<% if(view==='categories'){ %><h2><a href="<%= root + tagDir %>">全站标签</a></h2><% } %>
+<p class="wb-note"><%= allTags.length %> 个标签 · 按全站文章计数</p>
+<div class="wb-chips"><% for(const [tag,count] of allTags){ %><a class="wb-chip" href="<%= archiveTag(tag) %>"><%= tag %> <small><%= count %> 篇</small></a><% } %></div>
+</section>
+<% } else { %>
+  <% if(view==='archive'){ %>
+    <p>按标题搜索，或点文章旁的标签筛选。</p>
+    <div id="archive-controls" hidden>
+      <label class="wb-search">搜索标题<input id="title-search" type="search" placeholder="输入文章标题或关键词" autocomplete="off"></label>
+      <div class="wb-sort" role="group" aria-label="日期排序"><span>排序：</span>
+        <button type="button" data-sort="created" aria-pressed="true">创建时间 ↓</button><button type="button" data-sort="updated" aria-pressed="false" aria-describedby="archive-date-note">更新时间 ↓</button>
+      </div>
     </div>
-  </header>
-  <main>
-    <section class="hero" aria-labelledby="site-title">
-      <h1 class="visually-hidden" id="site-title">Sonquain</h1>
-      <figure class="cover">
-        <div class="cover-art"><img src="<%= root %>images/water-blue-cover.png" width="720" height="540" alt="蓝色水纹与粉色花瓣间的少女插画"></div>
-      </figure>
-      <p class="tagline">写给正在发生的生活</p>
-      <p class="motto">Love, Joy and Peace</p>
-    </section>
-    <% if (featured.length) { %>
-    <section class="content featured" aria-labelledby="featured-title">
-      <h2 id="featured-title">精选文章</h2>
-      <div class="tiles">
-        <% for (const post of featured) { %>
-        <a class="tile" href="<%= post.href %>"><%= post.title %> <span aria-hidden="true">→</span></a>
-        <% } %>
-      </div>
-      <p><a href="#archives">查看全部文章 →</a></p>
-    </section>
-    <% } %>
-    <section id="archives" class="content archive" aria-labelledby="archive-title">
-      <h2 id="archive-title">归档</h2>
-      <div id="archive-controls" class="archive-controls" role="search" aria-label="归档搜索与排序" hidden>
-        <label>搜索标题<input id="title-search" type="search" placeholder="输入文章标题或关键词" autocomplete="off"></label>
-        <label>排序依据<select id="sort-field" aria-describedby="archive-date-note"><option value="created">创建时间</option><option value="updated">更新时间</option></select></label>
-        <label>排序方向<select id="sort-direction"><option value="newest">从新到旧</option><option value="oldest">从旧到新</option></select></label>
-      </div>
-      <p id="archive-date-note" class="archive-note">更新时间取自 Hexo 的公开文章数据，与<a href="<%= root %>sitemap.xml">站点地图</a>的 <code>lastmod</code> 使用同一数据。它可能与文章实际最后修改时间不同。<% if (sameDates) { %> 目前每篇文章的两个日期相同，切换排序依据后顺序不变。<% } %></p>
-      <p id="results-status" class="archive-note" role="status"><%= posts.length %> 篇文章</p>
-      <ul id="post-list" class="posts" aria-label="文章">
-        <% for (const [i, post] of posts.entries()) { %>
-        <li data-created="<%= post.created %>" data-updated="<%= post.updated %>">
-          <time datetime="<%= post.created %>"><%= post.created %></time>
-          <div><a class="post-title" href="<%= post.href %>"<% if (post.month) { %> aria-describedby="diary-month-<%= i %>"<% } %>><%= post.title %></a><% if (post.month) { %><span class="post-month" id="diary-month-<%= i %>"><%= post.month %></span><% } %></div>
-        </li>
-        <% } %>
-      </ul>
-      <p class="archive-source"><a href="<%= root %>archives/">原站归档</a></p>
-    </section>
-  </main>
-  <div class="content"><footer>© 2026 Sonquain</footer></div>
+    <p id="archive-date-note" class="wb-note">更新时间取自 Hexo 公开数据，与<a href="<%= root %>sitemap.xml">站点地图</a>的 <code>lastmod</code> 同源，可能与实际修改时间不同。<% if(sameDates){ %>目前两组日期逐篇相同。<% } %></p>
+  <% } %>
+  <% if(view==='category'&&scoped.length){ %><div class="wb-panel wb-tag-panel"><h2>本分类标签</h2><div class="wb-chips"><% for(const [tag,count] of scoped){ %><a class="wb-chip" data-filter-tag="<%= tag %>" href="<%= chipHref(tag) %>"><%= tag %> <small><%= count %> 篇</small></a><% } %></div></div><% } %>
+  <% if(['archive','category'].includes(view)){ %><p id="tag-filter" class="wb-note" hidden>当前标签：<strong id="active-tag"></strong> · <a id="clear-tag" href="?">清除标签</a><% if(view==='category'){ %> · <a id="global-tag" href="<%= root + archive %>">查看全站同标签</a><% } %></p>
+  <p class="wb-note" id="results-status" role="status"><%= entries.length %> 篇文章</p><% } %>
+  <ul id="post-list" class="wb-post-list">
+  <% for(const [index,post] of entries.entries()){ %>
+  <li class="wb-post" data-created="<%= post.created %>" data-updated="<%= post.updated %>">
+    <time datetime="<%= post.created %>"><%= post.created %></time>
+    <div class="wb-post-main"><a class="wb-post-title" href="<%= post.href %>"<% if(post.month){ %> aria-describedby="month-<%= index %>"<% } %>><%= post.title %></a><% if(post.month){ %><span class="wb-month" id="month-<%= index %>"><%= post.month %></span><% } %><% for(const tag of post.tags){ %> <a class="wb-chip" data-filter-tag="<%= tag %>" href="<%= chipHref(tag) %>"<% if(tag===activeTag){ %> aria-current="true"<% } %>><%= tag %></a><% } %></div>
+  </li>
+  <% } %>
+  </ul>
+<% } %>
+</section>
+</main>
+<footer class="wb-footer">© <%= new Date().getFullYear() %> Sonquain</footer>
 </body>
 </html>

@@ -2,6 +2,7 @@
 title: KMP算法回顾
 date: 2026-03-24
 categories: code
+tags: ["算法", "字符串", "C++"]
 mathjax: true
 ---
 

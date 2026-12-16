@@ -2,6 +2,7 @@
 title: 链表练习
 date: 2026-03-25
 categories: code
+tags: ["数据结构", "链表", "C++"]
 ---
 
 数算的小练习，复习链表。

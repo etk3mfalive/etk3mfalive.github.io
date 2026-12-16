@@ -2,6 +2,7 @@
 title: 中缀表达式难题
 date: 2026-03-25
 categories: code
+tags: ["算法", "表达式求值", "C++"]
 mathjax: true
 ---
 

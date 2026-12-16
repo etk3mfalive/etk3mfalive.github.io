@@ -2,6 +2,7 @@
 title: 瓶中船——表达欲
 date: 2026-04-26
 categories: life
+tags: ["瓶中船", "写作"]
 ---
 
 ## 引言

@@ -2,6 +2,7 @@
 title: 九月信笺日记
 date: 2026-09-01
 categories: diary
+tags: ["校园", "出游", "博客"]
 ---
 
 ## 9/1

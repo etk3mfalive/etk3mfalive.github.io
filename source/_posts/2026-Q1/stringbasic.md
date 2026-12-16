@@ -2,6 +2,7 @@
 title: 字符串常见用法及函数整理
 date: 2026-03-25
 categories: code
+tags: ["字符串", "C++"]
 ---
 
 ## 前记

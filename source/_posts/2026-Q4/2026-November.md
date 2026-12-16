@@ -2,6 +2,8 @@
 title: 十月лл日记
 date: 2026-10-02
 categories: diary
+tags: ["校园", "考试", "游戏"]
+diary_month: "11 月"
 ---
 
 ## 11/4

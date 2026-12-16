@@ -2,6 +2,8 @@
 title: 十月лл日记
 date: 2026-10-02
 categories: diary
+tags: ["校园", "出游", "写作"]
+diary_month: "10 月"
 ---
 
 ## 10/2

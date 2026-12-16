@@ -2,6 +2,7 @@
 title: 八月竹魁日记
 date: 2026-08-02
 categories: diary
+tags: ["出游", "阅读", "游戏"]
 ---
 
 ## 8/2
