@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title><%= title %></title>
+  <link rel="alternate" type="application/atom+xml" href="<%= root %>atom.xml" title="<%= title %>">
+  <link rel="stylesheet" href="<%= root %>water-blue/home.css">
+  <script src="<%= root %>water-blue/home.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="<%= root %>">Sonquain</a>
+      <nav aria-label="主导航">
+        <a href="<%= root %>" aria-current="page">首页</a>
+        <a href="<%= root %>about/">关于</a>
+        <a href="<%= root %>categories/">分类</a>
+        <a href="#archives">归档</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="site-title">
+      <h1 class="visually-hidden" id="site-title">Sonquain</h1>
+      <figure class="cover">
+        <div class="cover-art"><img src="<%= root %>images/water-blue-cover.png" width="720" height="540" alt="蓝色水纹与粉色花瓣间的少女插画"></div>
+      </figure>
+      <p class="tagline">写给正在发生的生活</p>
+      <p class="motto">Love, Joy and Peace</p>
+    </section>
+    <% if (featured.length) { %>
+    <section class="content featured" aria-labelledby="featured-title">
+      <h2 id="featured-title">精选文章</h2>
+      <div class="tiles">
+        <% for (const post of featured) { %>
+        <a class="tile" href="<%= post.href %>"><%= post.title %> <span aria-hidden="true">→</span></a>
+        <% } %>
+      </div>
+      <p><a href="#archives">查看全部文章 →</a></p>
+    </section>
+    <% } %>
+    <section id="archives" class="content archive" aria-labelledby="archive-title">
+      <h2 id="archive-title">归档</h2>
+      <div id="archive-controls" class="archive-controls" role="search" aria-label="归档搜索与排序" hidden>
+        <label>搜索标题<input id="title-search" type="search" placeholder="输入文章标题或关键词" autocomplete="off"></label>
+        <label>排序依据<select id="sort-field" aria-describedby="archive-date-note"><option value="created">创建时间</option><option value="updated">更新时间</option></select></label>
+        <label>排序方向<select id="sort-direction"><option value="newest">从新到旧</option><option value="oldest">从旧到新</option></select></label>
+      </div>
+      <p id="archive-date-note" class="archive-note">更新时间取自 Hexo 的公开文章数据，与<a href="<%= root %>sitemap.xml">站点地图</a>的 <code>lastmod</code> 使用同一数据。它可能与文章实际最后修改时间不同。<% if (sameDates) { %> 目前每篇文章的两个日期相同，切换排序依据后顺序不变。<% } %></p>
+      <p id="results-status" class="archive-note" role="status"><%= posts.length %> 篇文章</p>
+      <ul id="post-list" class="posts" aria-label="文章">
+        <% for (const [i, post] of posts.entries()) { %>
+        <li data-created="<%= post.created %>" data-updated="<%= post.updated %>">
+          <time datetime="<%= post.created %>"><%= post.created %></time>
+          <div><a class="post-title" href="<%= post.href %>"<% if (post.month) { %> aria-describedby="diary-month-<%= i %>"<% } %>><%= post.title %></a><% if (post.month) { %><span class="post-month" id="diary-month-<%= i %>"><%= post.month %></span><% } %></div>
+        </li>
+        <% } %>
+      </ul>
+      <p class="archive-source"><a href="<%= root %>archives/">原站归档</a></p>
+    </section>
+  </main>
+  <div class="content"><footer>© 2026 Sonquain</footer></div>
+</body>
+</html>
